@@ -1,0 +1,23 @@
+socrata:
+  domain: data.cityofnewyork.us
+  dataset_id: erm2-nwe9        # NYC 311 Service Requests (2010 - present)
+  page_size: 50000             # Socrata max per request
+  max_retries: 5
+  backoff_seconds: 2.0
+  lookback_days: 14            # re-pull recent creates so closures land
+
+database:
+  server: localhost
+  database: NYC311
+  driver: ODBC Driver 17 for SQL Server
+  trusted_connection: true
+
+sla:
+  # Fallback SLA in hours when due_date is missing, by agency.
+  default_hours: 168
+  by_agency:
+    NYPD: 24
+    HPD: 240
+    DOT: 168
+    DSNY: 72
+    DEP: 120

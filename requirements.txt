@@ -1,0 +1,9 @@
+requests>=2.31
+pyodbc>=5.0
+python-dotenv>=1.0
+PyYAML>=6.0
+pandas>=2.1
+numpy>=1.26
+scikit-learn>=1.4
+xgboost>=2.0
+matplotlib>=3.8
